@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz 25 Anos, Meu amor!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf7f4;
+      --surface: #ffffff;
+      --primary: #c04862;
+      --primary-dark: #9e364d;
+      --gold: #c69249;
+      --soft-pink: #fae7ec;
+      --soft-gold: #fbf2e1;
+      --text: #2b1c20;
+      --muted: #6e575d;
+      --border: #eedce1;
+      --shadow: 0 14px 36px rgba(192, 72, 98, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    /* Confetes / brilhos suaves ao fundo */
+    .sparkles-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      bottom: -30px;
+      font-size: 18px;
+      opacity: 0.16;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% { opacity: 0.2; }
+      85% { opacity: 0.2; }
+      100% {
+        transform: translateY(-110vh) rotate(180deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    header.hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 54px 32px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    .badge-25 {
+      display: inline-block;
+      background: var(--soft-gold);
+      color: #8f6222;
+      border: 1px solid #ebd09e;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6.5vw, 4.2rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 500;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Seções */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2.1rem, 4.2vw, 2.9rem);
+      color: var(--text);
+    }
+
+    .section-title p {
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Contagem regressiva para o dia 11 */
+    .countdown-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 38px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .countdown-status {
+      margin-top: 10px;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.98rem;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .time-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 12px;
+    }
+
+    .time-card strong {
+      display: block;
+      font-size: 2.1rem;
+      color: var(--primary);
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.1;
+    }
+
+    .time-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Galeria de fotos */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      background: var(--soft-pink);
+    }
+
+    .photo-caption {
+      padding: 18px;
+    }
+
+    .photo-caption h3 {
+      font-size: 1.38rem;
+      margin-bottom: 6px;
+    }
+
+    .photo-caption p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* 25 motivos / desejos */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .wish-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .wish-number {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .wish-item p {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    /* Carta de aniversário */
+    .letter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 42px 32px;
+      box-shadow: var(--shadow);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .letter p + p {
+      margin-top: 16px;
+    }
+
+    .signature {
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 42px 20px 58px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles-bg" id="sparklesBg"></div>
+
+  <!-- CAPA DE ANIVERSÁRIO -->
+  <header class="hero">
+    <div class="hero-card">
+      <div class="badge-25">✦ 25 ANOS • DIA 11 ✦</div>
+      <h1>Feliz Aniversário, <span>Meu amor</span>!</h1>
+      <p>O aniversário é seu, mas quem ganha sou eu. Obrigado por existir e fazer parte da minha vida. Você é uma mulher incrível e é ótima em tudo que faz. Sei que tivemos nossos contratempos durante esses anos, mas tenho certeza de que darei o meu melhor pra garantir que serei um ótimo marido e passarei essa data junto com você pra sempre. Espero que seja um ciclo de renovação, de muito amor, carinho, felicidade e prosperidade. Eu amo muito você, e estou feliz em poder brindar com você nessa data novamente. Amo vocêeeeeeeeee!</p>
+      <a href="#contagem" class="btn">[Ver contagem &amp; surpresa]</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CONTAGEM REGRESSIVA PARA O DIA 11 -->
+    <section id="contagem">
+      <div class="countdown-box">
+        <span class="badge-25">[Rumo aos 25]</span>
+        <h2 class="serif" style="font-size: 2.2rem;">Juma faz 2.5</h2>
+        <p class="countdown-status" id="statusAniversario"></p>
+
+        <!-- ALVO: DIA 11 ÀS 00:00 (TROQUE O ANO/MÊS SE PRECISAR) -->
+        <div class="countdown-grid" id="countdown" data-alvo="2026-12-11T00:00:00">
+          <div class="time-card"><strong id="dias">00</strong><span>Dias</span></div>
+          <div class="time-card"><strong id="horas">00</strong><span>Horas</span></div>
+          <div class="time-card"><strong id="minutos">00</strong><span>Minutos</span></div>
+          <div class="time-card"><strong id="segundos">00</strong><span>Segundos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA DE FOTOS -->
+    <section id="fotos">
+      <div class="section-title">
+        <h2>Sobre a gente</h2>
+        <p>alguns de muitos momentos vividos por nos</p>
+      </div>
+
+      <div class="gallery">
+        <article class="photo-card">
+          <!-- TROQUE O src PELA SUA FOTO 1 -->
+          <img src="WhatsApp Image 2026-12-10 at 14.57.37.jpeg" alt="[Descrição da foto 1]">
+          <div class="photo-caption">
+            <h3>Nossa primeira foto juntos</h3>
+            <p>Gosto de olhar essa foto e pensar: "Meu Deus, quem diria que íamos passar por tantas coisas juntos — coisas difíceis, coisas boas, memórias e momentos que só nós sabemos." Olhar essa foto me traz esse ar de nostalgia pura; me dá um pouco de desespero também, pois ali éramos 5 anos mais novos, e eu era magro, rs. Nesse momento, eu já estava a fim de você, minha meta era namorar, e olha o que a gente fez! Mas também me traz uma reflexão: ali éramos duas pessoas sem ver o lado difícil um do outro. Mas aqui estamos nós: mesmo feridos e magoados, ainda nos amamos e nos escolhemos todos os dias. Nossa paixão e conexão são fortes, tudo suportaram. Mesmo vivendo em uma era totalmente descartável, a gente não abre mão do nosso propósito: um amor verdadeiro e uma família unida. Vamos vencer juntos, e eu vou fazer acontecer. Você merece o melhor sempre!</p>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <!-- TROQUE O src PELA SUA FOTO 2 -->
+          <img src="WhatsApp Image 2026-12-10 at 14.57.22.jpeg" alt="[Descrição da foto 2]">
+          <div class="photo-caption">
+            <h3>O dia de nosso casamento</h3>
+            <p>Olhar essa foto me trás umas das melhores memorias que guardo, o dia que decidi passar essa raba pro meu nome kkkk, brincadeiras a parte né, lembro de tudo nervossismo e planejamento desse dia, hoje damos risada mais na hora foi dificl, te ver descer do carro me emocionou na hora, você estava impecavel, estava perfeita, maravilhosa e radiante, o meu sonho e ver você novamente assim, e agora com a nossa pequena levanda as alianças que realmente serão de hora, casar e pegar estrada em um carro duvidoso com nossa filha no forninho tudo no mesmo tempo, foi uma sensação inccrivil pra mim, obrigado por existir e fazer esse dia ser maravilhoso e memoravel para sempre</p>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <!-- TROQUE O src PELA SUA FOTO 3 -->
+          <img src="Captura de tela 2026-12-10 155528.png" alt="[Descrição da foto 3]">
+          <div class="photo-caption">
+            <h3>aniversario da nossa pequena</h3>
+            <p>Olhar essa foto e entender que o tempo passou rápido — e hoje estou aqui com você mais uma vez. Bom, já é a sexta vez que passo essa data ao seu lado. Essa foto representa a nossa maior riqueza e mostra o porquê de lutarmos por isso: a nossa família!
+            Isso foi a melhor coisa que aconteceu na minha vida. Então sim, nessa data eu estou de novo te agradecendo por existir e fazer parte da minha vida. Você não me deu só uma filha, você me deu uma família. Eu sei que palavras bonitas não adiantam muito, e sei que na prática eu deixei a desejar, mas estou aqui mesmo assim, com a missão de honrar o nosso maior patrimônio.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MOTIVOS / DESEJOS PARA OS 25 -->
+   
+    <!-- CARTA DE ANIVERSÁRIO -->
+    <section id="carta">
+      <div class="section-title">
+        <h2>Para a pessoa que mais amo</h2>
+       
+      </div>
+
+      <div class="letter">
+        <p>Parabéns, meu amorrrr</p>
+        <p>Feliz 25! Que esse ano seja incrível, com muita alegria, amor e saúde. Como já mencionei, quem ganha por você existir sou eu, rs. Espero que esse ano seja o mais próspero possível, romântico e feliz — espero que seja o melhor ano entre a gente. Quero te ver sorrir muitoooo nesse novo ciclo! Desejo que você prospere na sua profissão e que seja o ano de conquistar um espaço particular e ainda melhor; eu sei que você sonha muito com isso. Que seja um ano de guardar mais lembranças felizes juntos, e que, ao passar dos anos, você nunca deixe de ser essa mulher maravilhosa que é. Tenho muito orgulho de você, te admiro muito e sempre vou estar aqui pra você, meu amor. E sempre e sempre eu prometo dar o meu melhor pra te ver feliz. Eu te amooooooooooooooooooo muitoooooo!</p>
+       
+        <div class="signature">Com todo Amor, Seu marido de Augusto Fonseca</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Feito com muito amor para os 25 anos do meu grande amor  • Dia 11]
+  </footer>
+
+  <script>
+    const countdownEl = document.getElementById('countdown');
+    const statusEl = document.getElementById('statusAniversario');
+    const dataAlvo = new Date(countdownEl.dataset.alvo);
+
+    function atualizarContagem() {
+      const agora = new Date();
+      const diff = dataAlvo - agora;
+
+      if (diff <= 0) {
+        document.getElementById('dias').textContent = '00';
+        document.getElementById('horas').textContent = '00';
+        document.getElementById('minutos').textContent = '00';
+        document.getElementById('segundos').textContent = '00';
+        statusEl.textContent = 'Chegou o grande dia! Parabéns pelos seus 25 anos!';
+        return;
+      }
+
+      statusEl.textContent = 'Falta pouco para comemorarmos os seus 25 anos!';
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / (1000 * 60)) % 60);
+      const segundos = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('dias').textContent = String(dias).padStart(2, '0');
+      document.getElementById('horas').textContent = String(horas).padStart(2, '0');
+      document.getElementById('minutos').textContent = String(minutos).padStart(2, '0');
+      document.getElementById('segundos').textContent = String(segundos).padStart(2, '0');
+    }
+
+    atualizarContagem();
+    setInterval(atualizarContagem, 1000);
+
+    // Brilhos e corações suaves ao fundo
+    const sparklesBg = document.getElementById('sparklesBg');
+    const simbolos = ['✦', '♥', '✧'];
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement('span');
+      el.className = 'sparkle';
+      el.textContent = simbolos[i % simbolos.length];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.animationDuration = (8 + Math.random() * 8) + 's';
+      el.style.animationDelay = (Math.random() * 7) + 's';
+      el.style.fontSize = (14 + Math.random() * 14) + 'px';
+      sparklesBg.appendChild(el);
+    }
+  </script>
+</body>
+</html>
